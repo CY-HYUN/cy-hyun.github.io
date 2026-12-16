@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Demo: checking a French voice agent without fluent French</title>
+<title>Demo: testing a French voice bot against the booking</title>
 <style>
-:root{--ink:#161616;--muted:#525252;--line:#d9dce0;--soft:#f4f5f7;--blue:#0f5bd7;--ok:#0b6b3a;--ask:#8a4b00}
+:root{--ink:#161616;--muted:#525252;--line:#d9dce0;--soft:#f4f5f7;--blue:#0f5bd7;--ok:#0b6b3a}
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:720px;margin:0 auto;padding:40px 20px 56px}
@@ -27,13 +27,13 @@ thead th{border-top:0;color:var(--muted);font-weight:500;font-size:.92rem}
 tbody th{font-weight:600}
 form.booking{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}label{font-size:.92rem;color:var(--muted)}input{display:block;width:100%;min-height:44px;margin-top:4px;padding:8px 10px;border:1px solid #8d8d8d;border-radius:6px;background:#fff;color:var(--ink);font:inherit}input:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
 @media(max-width:560px){form.booking{grid-template-columns:1fr}}
-.bad{color:#b3261e;font-weight:600}.ok{color:var(--ok);font-weight:600}.ask{color:var(--ask);font-weight:600}
+.bad{color:#b3261e;font-weight:600}.ok{color:var(--ok);font-weight:600}
 footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
 </style>
 </head>
 <body><main>
-<h1>Demo: checking a French voice agent without fluent French</h1>
-<p class="lead">I work in English and I'm still learning French. So I don't trust my ear. Speech-to-text writes down what the agent said, I compare it with the booking, and I ask a French speaker about what the booking can't tell me.</p>
+<h1>Demo: testing a French voice bot against the booking</h1>
+<p class="lead">I work in English, so I test French bots with data instead of by ear. Speech-to-text writes down what the bot said, and the check compares it with the booking. Nobody has to listen to each test call.</p>
 
 <h2>Listen: one booking, read out two ways</h2>
 <section class="take">
@@ -61,21 +61,21 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
 </table>
 <p id="note" class="heard"></p>
 
-<h2>Who decides what</h2>
+<h2>How I'd work on a French bot</h2>
 <table>
-<thead><tr><th scope="col">Question</th><th scope="col">Who answers it</th></tr></thead>
 <tbody>
-<tr><th scope="row">Did I understand the client's French brief?</th><td>I translate it and write back a short plan. A French speaker confirms it before I build.</td></tr>
-<tr><th scope="row">Are the date, the time, the name and the action right?</th><td>I check them against the booking on every test call.</td></tr>
-<tr><th scope="row">Does it sound natural and polite?</th><td>A French speaker, before a new voice or sentence goes live.</td></tr>
+<tr><th scope="row">Plan</th><td>I turn the client's brief into a short plan, and we agree on it before I build.</td></tr>
+<tr><th scope="row">Test</th><td>The check compares the date, the time and the name with the booking on each test call.</td></tr>
+<tr><th scope="row">Improve</th><td>Each mistake becomes a test I run again after a change.</td></tr>
+<tr><th scope="row">Launch</th><td>One last listen before it goes live, like any bot.</td></tr>
 </tbody>
 </table>
 
-<h2>Callers who don't speak French</h2>
-<p>Some callers will speak a language nobody on the team knows. The check compares the answer with the booking, so it can work the same way there. A speaker of that language still decides how it sounds. I've only tried it in French so far.</p>
+<h2>Other languages</h2>
+<p>The check compares the answer with the booking, so it could work the same way when a caller speaks another language. I've only tried it in French so far.</p>
 
 <footer>
-<p>A small demo I made at home with AI tools: one sentence, a made-up booking, no real customer data and no connection to any company's system. I ran speech-to-text beforehand; the comparison runs on this page. Speech-to-text can also mishear, so a mismatch means listen again. Voice: Piper, fr_FR-siwis-medium. Speech-to-text: faster-whisper, base model.</p>
+<p>A small demo I made at home with AI tools: one sentence, a made-up booking, no real customer data and no connection to any company's system. I ran speech-to-text beforehand; the comparison runs on this page. Speech-to-text can also mishear, so a mismatch means listen again. The check covers the facts, not how natural the voice sounds. Voice: Piper, fr_FR-siwis-medium. Speech-to-text: faster-whisper, base model.</p>
 <p>Changyong Hyun, December 2026</p>
 </footer>
 </main>
@@ -95,14 +95,14 @@ function check() {
   const rows = [
     ["Date", h => h.date === date ? ["ok", "Match"] : ["bad", "Doesn't match"]],
     ["Time", h => h.time === time ? ["ok", "Match"] : ["bad", "Doesn't match"]],
-    ["Name", h => h.name.toLowerCase() === name.toLowerCase() ? ["ok", "Match"] : sound(h.name) === sound(name) ? ["ask", "Ask a French speaker"] : ["bad", "Doesn't match"]],
+    ["Name", h => h.name.toLowerCase() === name.toLowerCase() ? ["ok", "Match"] : sound(h.name) === sound(name) ? ["ok", "Same sound"] : ["bad", "Doesn't match"]],
   ];
   $("result").replaceChildren(...rows.map(([label, test]) => {
     const tr = document.createElement("tr"), th = document.createElement("th");
     th.scope = "row"; th.textContent = label; tr.append(th, ...heard.map(h => cell(...test(h)))); return tr;
   }));
   const h = heard[0].name, same = h.toLowerCase() !== name.toLowerCase() && sound(h) === sound(name);
-  $("note").textContent = same ? `${name} and ${h} sound the same in French, so this isn't proof of a mistake. The booking keeps ${name}.` : "";
+  $("note").textContent = same ? `${name} and ${h} sound the same in French, so the check accepts it. The booking keeps ${name}.` : "";
 }
 document.querySelectorAll("input").forEach(i => i.addEventListener("input", check));
 check();
