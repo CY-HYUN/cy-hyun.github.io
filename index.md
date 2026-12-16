@@ -617,7 +617,6 @@ I build LLM and multi-agent systems, and I specialise in the part most teams ski
 ### 📊 Visualisation & BI
 **Business Intelligence** *(Hanwha Aerospace)*
 - Power BI — defense analytics dashboards
-- Tableau — interactive business reports
 
 **Python Visualisation** *(all projects)*
 - Matplotlib, Seaborn — statistical plots
@@ -625,7 +624,6 @@ I build LLM and multi-agent systems, and I specialise in the part most teams ski
 - Chart.js, Leaflet — web-facing interactive charts
 
 ![Power BI](https://img.shields.io/badge/Power_BI-F2C811?style=flat&logo=powerbi&logoColor=black)
-![Tableau](https://img.shields.io/badge/Tableau-E97627?style=flat&logo=tableau&logoColor=white)
 
 ---
 
